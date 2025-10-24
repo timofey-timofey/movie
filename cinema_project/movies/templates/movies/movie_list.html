@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КиноОтзывы - Все фильмы</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/css/uikit.min.css" />
+</head>
+<body>
+    <nav class="uk-navbar-container" uk-navbar>
+        <div class="uk-navbar-left">
+            <a class="uk-navbar-item uk-logo" href="/">КиноОтзывы</a>
+        </div>
+        <div class="uk-navbar-right">
+            <ul class="uk-navbar-nav">
+                <li class="uk-active"><a href="/">Все фильмы</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="uk-container uk-margin-top">
+        {% if error %}
+        <div class="uk-alert-danger" uk-alert>
+            <a class="uk-alert-close" uk-close></a>
+            <p>{{ error }}</p>
+        </div>
+        {% endif %}
+
+        <div class="uk-text-center uk-margin-large-bottom">
+            <h1 class="uk-heading-primary">Все фильмы</h1>
+            <p class="uk-text-lead">Платформа рецензий на фильмы</p>
+        </div>
+
+        <div class="uk-grid-match uk-child-width-1-2@m uk-child-width-1-1@s" uk-grid>
+            {% for movie in movies %}
+            <div>
+                <div class="uk-card uk-card-default uk-card-hover uk-margin-bottom">
+                    <div class="uk-card-body">
+                        <div class="uk-grid-small" uk-grid>
+                            <div class="uk-width-expand">
+                                <h3 class="uk-card-title uk-margin-remove-bottom">
+                                    <a href="/movie/{{ movie.id }}/" class="uk-link-heading">{{ movie.title }}</a>
+                                </h3>
+                                <p class="uk-text-meta uk-margin-remove-top">{{ movie.year }} год</p>
+                            </div>
+                            <div class="uk-width-auto">
+                                <span class="uk-badge uk-background-primary">{{ movie.average_rating }}/10</span>
+                                <span class="uk-badge">{{ movie.review_count }}</span>
+                            </div>
+                        </div>
+
+                        <div class="uk-margin-small-top">
+                            {% for genre in movie.genres.all %}
+                            <span class="uk-label uk-label-success">{{ genre.name }}</span>
+                            {% endfor %}
+                        </div>
+
+                        {% if movie.description %}
+                        <p class="uk-margin-small-top">{{ movie.description|truncatewords:30 }}</p>
+                        {% endif %}
+
+                        <div class="uk-margin-top">
+                            <a href="/movie/{{ movie.id }}/" class="uk-button uk-button-primary uk-button-small">
+                                Читать отзывы
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="uk-width-1-1">
+                <div class="uk-alert-warning" uk-alert>
+                    <p>Фильмы не найдены</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <footer class="uk-section uk-section-muted uk-margin-large-top">
+        <div class="uk-container">
+            <div class="uk-text-center">
+                <p>© 2025 КиноОтзывы</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/js/uikit-icons.min.js"></script>
+</body>
+</html>

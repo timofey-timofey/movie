@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ reviewer.name }} - КиноОтзывы</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/css/uikit.min.css" />
+</head>
+<body>
+    <nav class="uk-navbar-container" uk-navbar>
+        <div class="uk-navbar-left">
+            <a class="uk-navbar-item uk-logo" href="/">🎬 КиноОтзывы</a>
+        </div>
+        <div class="uk-navbar-right">
+            <ul class="uk-navbar-nav">
+                <li><a href="/">Все фильмы</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="uk-container uk-margin-top">
+        <div class="uk-margin-bottom">
+            <a href="/" class="uk-button uk-button-default uk-button-small">
+                <span uk-icon="arrow-left"></span> Назад к списку
+            </a>
+        </div>
+
+        <div class="uk-card uk-card-default uk-card-body uk-margin-bottom">
+            <div class="uk-grid-divider" uk-grid>
+                <div class="uk-width-2-3@m">
+                    <h1 class="uk-heading-medium">{{ reviewer.name }}</h1>
+
+                    <div class="uk-margin">
+                        {% if reviewer.age %}
+                        <span class="uk-label">Возраст: {{ reviewer.age }} лет</span>
+                        {% endif %}
+
+                        {% if reviewer.city %}
+                        <span class="uk-label uk-label-success">Город: {{ reviewer.city }}</span>
+                        {% endif %}
+
+                        <span class="uk-label uk-label-primary">Отзывов: {{ reviewer.review_set.count }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="uk-margin-large-top">
+            <h2>Отзывы пользователя</h2>
+
+            {% for review in reviewer.review_set.all %}
+            <div class="uk-card uk-card-default uk-card-body uk-margin-bottom">
+                <div class="uk-grid-small" uk-grid>
+                    <div class="uk-width-expand">
+                        <h4 class="uk-margin-remove-bottom">
+                            <a href="/movie/{{ review.movie.id }}/" class="uk-link-heading">
+                                {{ review.movie.title }} ({{ review.movie.year }})
+                            </a>
+                        </h4>
+                        <p class="uk-text-meta uk-margin-remove-top">
+                            {{ review.published_at|date:"d E Y в H:i" }}
+                        </p>
+                    </div>
+                    <div class="uk-width-auto">
+                        <span class="uk-badge uk-background-warning uk-padding-small">
+                            ★ {{ review.rating }}/10
+                        </span>
+                    </div>
+                </div>
+                <div class="uk-margin-top">
+                    <p>{{ review.text }}</p>
+                </div>
+            </div>
+            {% empty %}
+            <div class="uk-alert-warning" uk-alert>
+                <p>Этот пользователь еще не оставил ни одного отзыва</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <footer class="uk-section uk-section-muted uk-margin-large-top">
+        <div class="uk-container">
+            <div class="uk-text-center">
+                <p>© 2025 КиноОтзывы</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.16.26/dist/js/uikit-icons.min.js"></script>
+</body>
+</html>
